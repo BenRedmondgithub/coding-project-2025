@@ -1,17 +1,18 @@
 import GooeyNav from './GooeyNav';
 
 const items = [
-  { label: 'Home', href: '#' },
+  { label: 'Home', href: '#home' },
   { label: 'Menu', href: '#' },
-  { label: 'Our Heritage', href: '#' }
+  { label: 'Our Heritage', href: '#heritage' }
 ];
 
-const Navbar = () => {
+const Navbar = ({ isHeritage }: { isHeritage: boolean }) => {
   return (
     <nav className="flex justify-center w-full py-8">
       <GooeyNav
+        key={isHeritage ? 'heritage' : 'home'}
         items={items}
-        initialActiveIndex={0}
+        initialActiveIndex={isHeritage ? 2 : 0}
         theme="dark"
         size="lg"
         frame

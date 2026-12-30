@@ -1,0 +1,222 @@
+import { useEffect, useRef, useState } from "react";
+
+export interface TimelineEvent {
+  year: string;
+  title: string;
+  description: string;
+  image: string;
+  imageAlt: string;
+}
+
+/** Neutral inline placeholder. Replace `image` with your own asset path or URL. */
+const placeholder = (year: string) =>
+  `data:image/svg+xml;charset=utf-8,${encodeURIComponent(
+    `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800"><rect width="1200" height="800" fill="#f4f2ee"/><text x="600" y="430" text-anchor="middle" font-family="Georgia, serif" font-size="96" fill="#a8905c">${year}</text></svg>`,
+  )}`;
+
+// Edit historical events here.
+const heritageEvents: TimelineEvent[] = [
+  {
+    year: "1985",
+    title: "The Beginning",
+    description:
+      "Placeholder text describing the founding moment, the people behind it and the idea that started everything.",
+    image: placeholder("1985"),
+    imageAlt: "Placeholder image for 1985",
+  },
+  {
+    year: "1987",
+    title: "First Collection",
+    description:
+      "Placeholder text about the first collection, its craftsmanship and how it was received.",
+    image: placeholder("1987"),
+    imageAlt: "Placeholder image for 1987",
+  },
+  {
+    year: "1991",
+    title: "A New Atelier",
+    description:
+      "Placeholder text about moving into a new workshop and growing the team of artisans.",
+    image: placeholder("1991"),
+    imageAlt: "Placeholder image for 1991",
+  },
+  {
+    year: "1993",
+    title: "Beyond Borders",
+    description:
+      "Placeholder text about international expansion and the first stores abroad.",
+    image: placeholder("1993"),
+    imageAlt: "Placeholder image for 1993",
+  },
+  {
+    year: "1998",
+    title: "Refining the Craft",
+    description:
+      "Placeholder text about innovation in materials and techniques while honouring tradition.",
+    image: placeholder("1998"),
+    imageAlt: "Placeholder image for 1998",
+  },
+  {
+    year: "2007",
+    title: "A Modern Era",
+    description:
+      "Placeholder text about a defining new chapter and the vision for the years ahead.",
+    image: placeholder("2007"),
+    imageAlt: "Placeholder image for 2007",
+  },
+];
+
+export function Timeline({ events }: { events: TimelineEvent[] }) {
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [visible, setVisible] = useState<ReadonlySet<number>>(new Set());
+  const chapterRefs = useRef<(HTMLElement | null)[]>([]);
+  const listRef = useRef<HTMLOListElement>(null);
+
+  useEffect(() => {
+    const chapters = chapterRefs.current.slice(0, events.length);
+
+    // A thin band near the middle of the viewport decides the active chapter.
+    const activeObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setActiveIndex(Number((entry.target as HTMLElement).dataset.index));
+          }
+        });
+      },
+      { rootMargin: "-45% 0px -54% 0px" },
+    );
+
+    // Reveals each chapter once as it enters the viewport.
+    const revealObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          const index = Number((entry.target as HTMLElement).dataset.index);
+          setVisible((previous) => new Set(previous).add(index));
+          revealObserver.unobserve(entry.target);
+        });
+      },
+      { threshold: 0.15 },
+    );
+
+    chapters.forEach((chapter) => {
+      if (!chapter) return;
+      activeObserver.observe(chapter);
+      revealObserver.observe(chapter);
+    });
+
+    return () => {
+      activeObserver.disconnect();
+      revealObserver.disconnect();
+    };
+  }, [events]);
+
+  // Keep the active year centred in the horizontal mobile bar.
+  useEffect(() => {
+    const list = listRef.current;
+    const item = list?.children[activeIndex] as HTMLElement | undefined;
+    if (!list || !item) return;
+    list.scrollTo({
+      left: item.offsetLeft - (list.clientWidth - item.clientWidth) / 2,
+      behavior: "smooth",
+    });
+  }, [activeIndex]);
+
+  const scrollToChapter = (index: number) => {
+    const reduceMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+    chapterRefs.current[index]?.scrollIntoView({
+      behavior: reduceMotion ? "auto" : "smooth",
+      block: "start",
+    });
+  };
+
+  return (
+    <div className="mx-auto max-w-6xl px-6 md:grid md:grid-cols-[10rem_1fr] md:gap-16 lg:gap-24">
+      <nav
+        aria-label="Timeline years"
+        className="sticky top-16 z-10 -mx-6 border-b border-black/10 bg-white/95 backdrop-blur md:top-32 md:mx-0 md:self-start md:border-b-0 md:bg-transparent"
+      >
+        <ol
+          ref={listRef}
+          className="relative flex overflow-x-auto px-4 [scrollbar-width:none] md:flex-col md:overflow-visible md:border-l md:border-black/10 md:px-0"
+        >
+          {events.map((event, index) => {
+            const isActive = index === activeIndex;
+            return (
+              <li key={event.year} className="shrink-0">
+                <button
+                  type="button"
+                  onClick={() => scrollToChapter(index)}
+                  aria-current={isActive ? "step" : undefined}
+                  className={`relative cursor-pointer border-b-2 px-4 py-4 font-serif tracking-widest transition-all duration-500 focus-visible:outline-2 focus-visible:outline-[#a8905c] md:-ml-px md:border-b-0 md:border-l-2 md:px-6 ${
+                    isActive
+                      ? "border-[#a8905c] text-2xl text-black"
+                      : "border-transparent text-lg text-black/35 hover:text-black"
+                  }`}
+                >
+                  {event.year}
+                </button>
+              </li>
+            );
+          })}
+        </ol>
+      </nav>
+
+      <div className="pb-[30vh]">
+        {events.map((event, index) => (
+          <article
+            key={event.year}
+            ref={(element) => {
+              chapterRefs.current[index] = element;
+            }}
+            data-index={index}
+            aria-labelledby={`chapter-${event.year}`}
+            className={`min-h-[70vh] scroll-mt-32 py-16 transition-all duration-1000 ease-out motion-reduce:transition-none md:py-24 ${
+              visible.has(index)
+                ? "translate-y-0 opacity-100"
+                : "translate-y-8 opacity-0 motion-reduce:translate-y-0"
+            }`}
+          >
+            <p className="mb-3 text-sm tracking-[0.3em] text-[#8a7343]">
+              {event.year}
+            </p>
+            <h2
+              id={`chapter-${event.year}`}
+              className="mb-8 font-serif text-3xl font-light md:text-5xl"
+            >
+              {event.title}
+            </h2>
+            <img
+              src={event.image}
+              alt={event.imageAlt}
+              className="mb-8 aspect-[3/2] w-full object-cover"
+            />
+            <p className="max-w-prose text-base leading-8 text-black/70 md:text-lg">
+              {event.description}
+            </p>
+          </article>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+export default function Heritage() {
+  return (
+    <main className="bg-white text-black">
+      <header className="px-6 pt-32 pb-16 text-center">
+        <p className="mb-4 text-sm uppercase tracking-[0.4em] text-[#8a7343]">
+          Since 1985
+        </p>
+        <h1 className="font-serif text-5xl font-light md:text-7xl">
+          Our Heritage
+        </h1>
+        <div className="mx-auto mt-8 h-px w-16 bg-[#a8905c]" />
+      </header>
+      <Timeline events={heritageEvents} />
+    </main>
+  );
+}
