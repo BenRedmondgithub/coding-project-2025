@@ -1,4 +1,6 @@
 import { useEffect, useRef, useState } from "react";
+import graysonBrothers from "../assets/imgs/The grayson brothers.png";
+import theOtherBrothers from "../assets/imgs/the other graysons.png";
 
 export interface TimelineEvent {
   year: string;
@@ -18,19 +20,19 @@ const placeholder = (year: string) =>
 const heritageEvents: TimelineEvent[] = [
   {
     year: "1985",
-    title: "The Beginning",
+    title: "Humble Beginnings",
     description:
-      "Placeholder text describing the founding moment, the people behind it and the idea that started everything.",
-    image: placeholder("1985"),
-    imageAlt: "Placeholder image for 1985",
+      "In 1985, the Grayson brothers inherited a considerable estate following the passing of their grandfather.\nThe estate consisted of a semi-detached house, a chest freezer and £740.From these modest beginnings, an empire was born.",
+    image: graysonBrothers,
+    imageAlt: "The Grayson brothers",
   },
   {
     year: "1987",
-    title: "First Collection",
+    title: "The Founding of House of Grayson",
     description:
-      "Placeholder text about the first collection, its craftsmanship and how it was received.",
-    image: placeholder("1987"),
-    imageAlt: "Placeholder image for 1987",
+      "House of Grayson was founded by three brothers: Reginald, Archibald and Montgomery. United by their passion for quality beef, they embarked upon an extraordinary culinary journey. \nThere were, in fact, seven Grayson brothers. However, following extensive market research, it was determined that three brothers conveyed a stronger brand identity. The remaining four were informed by post.",
+    image: theOtherBrothers,
+    imageAlt: "The other brothers",
   },
   {
     year: "1991",
@@ -214,6 +216,9 @@ export default function Heritage() {
         <h1 className="font-serif text-5xl font-light md:text-7xl">
           Our Heritage
         </h1>
+        <p className="mt-4">
+          Built upon family. Defined by excellence. Complicated by Montgomery.
+        </p>
         <div className="mx-auto mt-8 h-px w-16 bg-[#a8905c]" />
       </header>
       <Timeline events={heritageEvents} />
