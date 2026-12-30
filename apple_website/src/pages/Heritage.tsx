@@ -19,15 +19,15 @@ const placeholder = (year: string) =>
 // Edit historical events here.
 const heritageEvents: TimelineEvent[] = [
   {
-    year: "1985",
+    year: "1987",
     title: "Humble Beginnings",
     description:
-      "In 1985, the Grayson brothers inherited a considerable estate following the passing of their grandfather.\nThe estate consisted of a semi-detached house, a chest freezer and £740.From these modest beginnings, an empire was born.",
+      "In 1987, the Grayson brothers inherited a considerable estate following the passing of their grandfather.\nThe estate consisted of a semi-detached house, a chest freezer and £740.From these modest beginnings, an empire was born.",
     image: graysonBrothers,
     imageAlt: "The Grayson brothers",
   },
   {
-    year: "1987",
+    year: "1988",
     title: "The Founding of House of Grayson",
     description:
       "House of Grayson was founded by three brothers: Reginald, Archibald and Montgomery. United by their passion for quality beef, they embarked upon an extraordinary culinary journey. \nThere were, in fact, seven Grayson brothers. However, following extensive market research, it was determined that three brothers conveyed a stronger brand identity. The remaining four were informed by post.",
@@ -139,11 +139,11 @@ export function Timeline({ events }: { events: TimelineEvent[] }) {
     <div className="mx-auto max-w-6xl px-6 md:grid md:grid-cols-[10rem_1fr] md:gap-16 lg:gap-24">
       <nav
         aria-label="Timeline years"
-        className="sticky top-16 z-10 -mx-6 border-b border-black/10 bg-white/95 backdrop-blur md:top-32 md:mx-0 md:self-start md:border-b-0 md:bg-transparent"
+        className="sticky top-16 z-10 -mx-6 border-b border-grayson-ivory/10 bg-grayson-black/95 backdrop-blur md:top-32 md:mx-0 md:self-start md:border-b-0 md:bg-transparent"
       >
         <ol
           ref={listRef}
-          className="relative flex overflow-x-auto px-4 [scrollbar-width:none] md:flex-col md:overflow-visible md:border-l md:border-black/10 md:px-0"
+          className="relative flex overflow-x-auto px-4 [scrollbar-width:none] md:flex-col md:overflow-visible md:border-l md:border-grayson-ivory/10 md:px-0"
         >
           {events.map((event, index) => {
             const isActive = index === activeIndex;
@@ -153,10 +153,10 @@ export function Timeline({ events }: { events: TimelineEvent[] }) {
                   type="button"
                   onClick={() => scrollToChapter(index)}
                   aria-current={isActive ? "step" : undefined}
-                  className={`relative cursor-pointer border-b-2 px-4 py-4 font-serif tracking-widest transition-all duration-500 focus-visible:outline-2 focus-visible:outline-[#a8905c] md:-ml-px md:border-b-0 md:border-l-2 md:px-6 ${
+                  className={`relative cursor-pointer border-b-2 px-4 py-4 font-grayson tracking-widest transition-all duration-500 focus-visible:outline-2 focus-visible:outline-grayson-gold md:-ml-px md:border-b-0 md:border-l-2 md:px-6 ${
                     isActive
-                      ? "border-[#a8905c] text-2xl text-black"
-                      : "border-transparent text-lg text-black/35 hover:text-black"
+                      ? "border-grayson-gold text-2xl text-grayson-ivory"
+                      : "border-transparent text-lg text-grayson-ivory/70 hover:text-grayson-ivory"
                   }`}
                 >
                   {event.year}
@@ -182,7 +182,7 @@ export function Timeline({ events }: { events: TimelineEvent[] }) {
                 : "translate-y-8 opacity-0 motion-reduce:translate-y-0"
             }`}
           >
-            <p className="mb-3 text-sm tracking-[0.3em] text-[#8a7343]">
+            <p className="mb-3 text-sm tracking-[0.3em] text-grayson-gold">
               {event.year}
             </p>
             <h2
@@ -196,7 +196,7 @@ export function Timeline({ events }: { events: TimelineEvent[] }) {
               alt={event.imageAlt}
               className="mb-8 aspect-[3/2] w-full object-cover"
             />
-            <p className="max-w-prose text-base leading-8 text-black/70 md:text-lg">
+            <p className="max-w-prose text-base leading-8 text-grayson-ivory/70 md:text-lg">
               {event.description}
             </p>
           </article>
@@ -208,18 +208,18 @@ export function Timeline({ events }: { events: TimelineEvent[] }) {
 
 export default function Heritage() {
   return (
-    <main className="bg-white text-black">
+    <main className="bg-grayson-black text-grayson-ivory">
       <header className="px-6 pt-32 pb-16 text-center">
-        <p className="mb-4 text-sm uppercase tracking-[0.4em] text-[#8a7343]">
+        <p className="mb-4 text-sm uppercase tracking-[0.4em] text-grayson-gold">
           Since 1985
         </p>
-        <h1 className="font-serif text-5xl font-light md:text-7xl">
+        <h1 className="font-grayson text-5xl font-light md:text-7xl">
           Our Heritage
         </h1>
         <p className="mt-4">
           Built upon family. Defined by excellence. Complicated by Montgomery.
         </p>
-        <div className="mx-auto mt-8 h-px w-16 bg-[#a8905c]" />
+        <div className="mx-auto mt-8 h-px w-16 bg-grayson-gold" />
       </header>
       <Timeline events={heritageEvents} />
     </main>

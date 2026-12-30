@@ -3,5 +3,9 @@
 
 @theme {
   --font-grayson: "Pinyon Script", cursive;
+  --color-grayson-black: #111110;
+  --color-grayson-gold: #c5a46d;
+  --color-grayson-ivory: #f4efe5;
+  --color-grayson-muted: #b8b2a7;
 }
 
