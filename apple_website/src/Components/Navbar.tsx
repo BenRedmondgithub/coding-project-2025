@@ -2,9 +2,8 @@ import GooeyNav from './GooeyNav';
 
 const items = [
   { label: 'Home', href: '#' },
-  { label: 'Work', href: '#' },
-  { label: 'About', href: '#' },
-  { label: 'Contact', href: '#' }
+  { label: 'Menu', href: '#' },
+  { label: 'Our Heritage', href: '#' }
 ];
 
 const Navbar = () => {
